@@ -1,11 +1,14 @@
 import Gio from 'gi://Gio'
+import GLib from 'gi://GLib'
 import Shell from 'gi://Shell'
 import St from 'gi://St'
 import {SelectArea} from 'resource:///org/gnome/shell/ui/screenshot.js'
-import {isCancelled} from '../shell/errors.js'
 
 /** Smaller than this, in pixels, it was a click and not an area. */
 const SMALLEST = 2
+
+const isCancelled = (error: unknown): boolean =>
+  error instanceof GLib.Error && error.matches(Gio.io_error_quark(), Gio.IOErrorEnum.CANCELLED)
 
 async function copyArea(): Promise<void> {
   const {x, y, width, height} = await new SelectArea().selectAsync()
@@ -27,5 +30,5 @@ async function copyArea(): Promise<void> {
 
 /** Copies the area that is dragged out, without saving a file. Esc cancels. */
 export const snip = (): Promise<void> => copyArea().catch(error => {
-  if (!isCancelled(error)) console.error('Desk Tweaks could not copy part of the screen:', error)
+  if (!isCancelled(error)) console.error('Draw Tweaks could not copy part of the screen:', error)
 })

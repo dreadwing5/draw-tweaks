@@ -40,14 +40,14 @@ function colourName(name: string): string {
   return words.charAt(0).toUpperCase() + words.slice(1)
 }
 
-const marked = (style: string, isCurrent: boolean): string => `desk-tweaks-${style}${isCurrent ? ' desk-tweaks-current' : ''}`
+const marked = (style: string, isCurrent: boolean): string => `draw-tweaks-${style}${isCurrent ? ' draw-tweaks-current' : ''}`
 
 /** Colours, tools and thickness, and what can be done with a drawing. */
 export class PencilMenu {
   readonly #menu: PopupMenu.PopupMenu
   readonly #settings: Gio.Settings
   readonly #owner: Owner
-  readonly #tip = new St.Label({style_class: 'dash-label desk-tweaks-tip', visible: false})
+  readonly #tip = new St.Label({style_class: 'dash-label draw-tweaks-tip', visible: false})
 
   constructor(menu: PopupMenu.PopupMenu, settings: Gio.Settings, owner: Owner) {
     this.#menu = menu
@@ -133,7 +133,7 @@ export class PencilMenu {
 
   #addRow(buttons: readonly St.Button[]): void {
     const item = new PopupMenu.PopupBaseMenuItem({reactive: false, can_focus: false})
-    const row = new St.BoxLayout({style_class: 'desk-tweaks-row', x_expand: true, x_align: Clutter.ActorAlign.CENTER})
+    const row = new St.BoxLayout({style_class: 'draw-tweaks-row', x_expand: true, x_align: Clutter.ActorAlign.CENTER})
     for (const button of buttons) row.add_child(button)
     item.add_child(row)
     this.#menu.addMenuItem(item)

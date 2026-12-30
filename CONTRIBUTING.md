@@ -1,15 +1,15 @@
 # Contributing
 
-Ideas, bugs and pull requests are welcome. For something big, [open an issue](https://github.com/dreadwing5/desk-tweaks/issues) first so we can talk about it.
+Ideas, bugs and pull requests are welcome. For something big, [open an issue](https://github.com/dreadwing5/draw-tweaks/issues) first so we can talk about it.
 
 ## Build it
 
-Desk Tweaks is written in TypeScript. You need GNOME 46, [pnpm](https://pnpm.io) and Node 24.
+Draw Tweaks is written in TypeScript. You need GNOME 46, [pnpm](https://pnpm.io) and Node 24.
 
 ```sh
 pnpm install
 pnpm test
-gnome-extensions install --force desk-tweaks@dreadwing5.shell-extension.zip
+gnome-extensions install --force draw-tweaks@dreadwing5.shell-extension.zip
 ```
 
 `pnpm test` builds the zip and runs the tests. GNOME loads the new code after you log out and in.

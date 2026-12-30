@@ -5,14 +5,13 @@ import * as BoxPointer from 'resource:///org/gnome/shell/ui/boxpointer.js'
 import * as Main from 'resource:///org/gnome/shell/ui/main.js'
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js'
 import type {PopupMenu} from 'resource:///org/gnome/shell/ui/popupMenu.js'
-import {snip} from '../screenshot/snip.js'
-import {Later} from '../shell/Later.js'
-import type {Part} from '../shell/Part.js'
 import {ADDON, drawer, hex} from './addon.js'
 import type {Drawer} from './addon.js'
 import {ERASER, PENCIL} from './icons.js'
+import {Later} from './Later.js'
 import {PencilMenu} from './PencilMenu.js'
 import {Session} from './Session.js'
+import {snip} from './snip.js'
 
 const {EVENT_PROPAGATE, EVENT_STOP, EventType} = Clutter
 
@@ -20,7 +19,7 @@ const {EVENT_PROPAGATE, EVENT_STOP, EventType} = Clutter
 type MenuSignals = {'open-state-changed': [isOpen: boolean]}
 
 /** The pencil in the top bar. A click starts drawing, the next one opens the menu, and a right click always opens it. */
-export class Pencil implements Part {
+export class Pencil {
   readonly #settings: Gio.Settings
   readonly #button = new PanelMenu.Button(.5, 'Draw on the screen')
   readonly #icon = new St.Icon({gicon: PENCIL, style_class: 'system-status-icon'})
@@ -43,7 +42,7 @@ export class Pencil implements Part {
         return pencil.#session
       },
       apply: change => this.#apply(change),
-      snip: () => this.#later.run(() => void this.snip()),
+      snip: () => this.#later.run(() => void this.#snip()),
     })
     this.#menu.connect('open-state-changed', (_menu, isOpen) => {
       if (isOpen) this.#onOpen()
@@ -53,13 +52,7 @@ export class Pencil implements Part {
     this.#button.connect('event', (_button: Clutter.Actor, event: Clutter.Event) => this.#onEvent(event))
     this.#stopListening = this.#listen()
     this.#hear()
-    this.#showUnlessLocked()
-    Main.panel.addToStatusArea('desk-tweaks-pencil', this.#button, 1, 'right')
-  }
-
-  /** Copies part of the screen. The drawings belong to the picture, so they do not fade meanwhile. */
-  snip(): Promise<void> {
-    return this.#session ? this.#session.hold(snip) : snip()
+    Main.panel.addToStatusArea('draw-tweaks-pencil', this.#button, 1, 'right')
   }
 
   destroy(): void {
@@ -73,21 +66,15 @@ export class Pencil implements Part {
   }
 
   #listen(): () => void {
-    const {extensionManager, sessionMode} = Main
+    const {extensionManager} = Main
     const added = extensionManager.connect('extension-state-changed', (_manager: unknown, {uuid}: {uuid: string}) => {
       if (uuid === ADDON) this.#hear()
     })
-    const locked = sessionMode.connect('updated', () => this.#showUnlessLocked())
     const fades = this.#settings.connect('changed::drawings-fade', () => this.#syncFading())
     return () => {
       extensionManager.disconnect(added)
-      sessionMode.disconnect(locked)
       this.#settings.disconnect(fades)
     }
-  }
-
-  #showUnlessLocked(): void {
-    this.#button.visible = !Main.sessionMode.isLocked
   }
 
   /** Follows the drawing, also when it is started or ended with the add-on's own keys. */
@@ -179,6 +166,11 @@ export class Pencil implements Part {
       const area = this.#session?.area
       if (held & Clutter.ModifierType.BUTTON1_MASK && area && !area.hasManipulationTool) area._startDrawing(x, y, false, device)
     })
+  }
+
+  /** Copies part of the screen. The drawings belong to the picture, so they do not fade meanwhile. */
+  #snip(): Promise<void> {
+    return this.#session ? this.#session.hold(snip) : snip()
   }
 
   #apply(change: (session: Session) => void): void {

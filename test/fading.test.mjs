@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {FADE_MS, Fading, remaining, STAY_MS} from '../dist/drawing/Fading.js'
+import {FADE_MS, Fading, remaining, STAY_MS} from '../dist/Fading.js'
 
 const line = {eraser: false}
 const eraser = {eraser: true}

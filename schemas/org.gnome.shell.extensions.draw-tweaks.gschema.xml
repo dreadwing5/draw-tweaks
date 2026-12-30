@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.draw-tweaks" path="/org/gnome/shell/extensions/draw-tweaks/">
+    <key name="drawings-fade" type="b">
+      <default>true</default>
+      <summary>Drawings on the screen fade away after a few seconds</summary>
+    </key>
+  </schema>
+</schemalist>
