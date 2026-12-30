@@ -1,0 +1,9 @@
+{
+  "uuid": "desk-tweaks@dreadwing5",
+  "name": "Desk Tweaks",
+  "description": "A pencil in the top bar for drawing on the screen, Win+Shift+S to copy part of it, and a button that keeps the laptop awake. Drawing needs the Draw On Gnome add-on.",
+  "url": "https://github.com/dreadwing5/desk-tweaks",
+  "shell-version": ["46"],
+  "session-modes": ["user", "unlock-dialog"],
+  "settings-schema": "org.gnome.shell.extensions.desk-tweaks"
+}

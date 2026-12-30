@@ -1,0 +1,9 @@
+.desk-tweaks-row { spacing: 8px; }
+.desk-tweaks-colour { width: 26px; height: 26px; border-radius: 15px; border: 2px solid rgba(255,255,255,0.25); }
+.desk-tweaks-colour:hover, .desk-tweaks-colour:focus { border-color: rgba(255,255,255,0.7); }
+.desk-tweaks-colour.desk-tweaks-current { border: 3px solid #ffffff; }
+.desk-tweaks-tool { padding: 7px; border-radius: 10px; color: #ffffff; }
+.desk-tweaks-width { padding: 6px 16px; border-radius: 10px; color: #ffffff; background-color: rgba(255,255,255,0.08); }
+.desk-tweaks-tool:hover, .desk-tweaks-tool:focus, .desk-tweaks-width:hover, .desk-tweaks-width:focus { background-color: rgba(255,255,255,0.16); }
+.desk-tweaks-tool.desk-tweaks-current, .desk-tweaks-width.desk-tweaks-current { background-color: #5b9bf8; }
+.desk-tweaks-tip { background-color: #111111; border: 1px solid rgba(255,255,255,0.2); color: #ffffff; }
