@@ -3,7 +3,7 @@
 A GNOME Shell add-on: a pencil for the screen, Win+Shift+S and a keep-awake button.
 
 - Strict TypeScript, compiled by `tsc` alone to the ES modules that GNOME Shell loads. No bundler and no runtime dependency.
-- Rules live in `src/drawing/domain`, and know nothing of the desktop, files or clock. Only those have unit tests.
+- The rules in `src/drawing/Fading.ts` know nothing of the desktop, files or clock. Only they have unit tests.
 - An inline comment starts with `TODO:`, `NOTE:` or `HACK:`, stands on its own line and says why, not what. No other inline comments, file headers, dividers or commented-out code; prefer a clearer name. `/** */` describes a declaration whose name is not enough.
 - Everything made when the add-on is turned on is undone when it is turned off: signals, timers, widgets, shortcuts.
 - Delete what a change makes unused, in the same change.

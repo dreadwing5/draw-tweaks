@@ -1,6 +1,6 @@
 import GLib from 'gi://GLib'
 import type {Area, Colour, Drawing} from './addon.js'
-import {Fading, remaining} from './domain/Fading.js'
+import {Fading, remaining} from './Fading.js'
 
 const FRAME_MS = 16
 

@@ -25,6 +25,8 @@ You need GNOME 46, which comes with Ubuntu 24.04. The pencil also needs [Draw On
    gnome-extensions enable desk-tweaks@dreadwing5
    ```
 
+Type it exactly like that: `desk-tweaks@dreadwing5` is the name of the add-on, the same for everyone, and not your own user name.
+
 Each of the three can be switched off in the Extensions app.
 
 ## Made with AI
